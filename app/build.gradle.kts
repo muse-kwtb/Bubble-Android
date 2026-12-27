@@ -18,7 +18,7 @@ android {
         buildConfigField("String", "DONATION_URL", "\"$donationUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        resourceConfigurations += listOf("id", "in", "en", "ar")
+        resourceConfigurations += listOf("id", "in", "en", "ar", "zh")
     }
 
     val releaseKeystoreFile = file("../keystore/bubble-release.jks")
