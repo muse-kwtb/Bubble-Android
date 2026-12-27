@@ -227,7 +227,7 @@ object OfflineReadinessChecker {
                 sampleOutput = "",
                 engineUsed = offlineEngineMode.name,
                 latencyMs = elapsed,
-                errorMessage = t.message ?: "Offline test failed"
+                errorMessage = t.message ?: "离线测试失败"
             )
         }
     }
