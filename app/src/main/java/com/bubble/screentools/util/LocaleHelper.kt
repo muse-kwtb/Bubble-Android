@@ -7,7 +7,7 @@ import androidx.core.os.LocaleListCompat
 import java.util.Locale
 
 /**
- * Multilingual App Language helper (System / English / Indonesian / Arabic RTL + future community locales).
+ * Multilingual App Language helper (System / English / Indonesian / Arabic RTL / Simplified Chinese + future community locales).
  * Applies locale & layout direction (LTR/RTL) to both AppCompatActivity screens (via AppCompatDelegate)
  * and Service/Overlay contexts (via createConfigurationContext).
  */
@@ -17,11 +17,13 @@ object LocaleHelper {
     const val LANG_ENGLISH = "en"
     const val LANG_INDONESIAN = "in"
     const val LANG_ARABIC = "ar"
+    const val LANG_CHINESE = "zh"
 
     fun resolveLanguageTag(langCode: String): String = when (langCode.trim().lowercase()) {
         LANG_ENGLISH -> "en"
         LANG_INDONESIAN, "id" -> "id"
         LANG_ARABIC -> "ar"
+        LANG_CHINESE, "zh-cn", "zh-rCN" -> "zh-CN"
         else -> ""
     }
 
@@ -41,6 +43,7 @@ object LocaleHelper {
             LANG_ENGLISH -> Locale.ENGLISH
             LANG_INDONESIAN, "id" -> Locale("in", "ID")
             LANG_ARABIC -> Locale("ar")
+            LANG_CHINESE, "zh-cn" -> Locale.SIMPLIFIED_CHINESE
             else -> return base
         }
         val config = Configuration(base.resources.configuration)
