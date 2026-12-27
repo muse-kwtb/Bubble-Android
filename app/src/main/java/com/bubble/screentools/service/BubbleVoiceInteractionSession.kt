@@ -135,7 +135,9 @@ class BubbleVoiceInteractionSession(context: Context) : VoiceInteractionSession(
 
         if (capturedScreenshot == null && assistTextBlocks.isEmpty()) {
             val lang = context.resources.configuration.locales[0]?.language?.lowercase()
-            val msg = if (lang == "id" || lang == "in") {
+            val msg = if (lang == "zh") {
+                "无法截取屏幕（该应用可能受 FLAG_SECURE 保护，或助手设置中未开启“使用屏幕截图”）。"
+            } else if (lang == "id" || lang == "in") {
                 "Tidak dapat mengambil tangkapan layar (layar mungkin dilindungi FLAG_SECURE atau izin 'Gunakan tangkapan layar' di pengaturan Asisten belum aktif)."
             } else {
                 "Unable to capture screen (the app may be protected by FLAG_SECURE or 'Use screenshot' is disabled in Assistant settings)."
