@@ -132,7 +132,7 @@ object SearchTabBuilder {
                     subtitle = subtitle
                 ) { enabled ->
                     if (!registry.setEngineEnabled(engine.id, enabled)) {
-                        Toast.makeText(context, "At least one visual search engine must stay enabled.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "至少要保留一个视觉搜索引擎开启。", Toast.LENGTH_SHORT).show()
                     }
                     callbacks.onChanged()
                 }

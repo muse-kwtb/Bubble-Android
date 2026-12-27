@@ -222,10 +222,6 @@ object GeneralTabBuilder {
             UiKit.createChoiceChips(
                 context = context,
                 items = listOf(
-                    LocaleHelper.LANG_SYSTEM to context.getString(R.string.app_lang_system),
-                    LocaleHelper.LANG_ENGLISH to context.getString(R.string.app_lang_english),
-                    LocaleHelper.LANG_INDONESIAN to context.getString(R.string.app_lang_indonesian),
-                    LocaleHelper.LANG_ARABIC to context.getString(R.string.app_lang_arabic),
                     LocaleHelper.LANG_CHINESE to context.getString(R.string.app_lang_chinese)
                 ),
                 selected = preferences.appLanguageCode,
