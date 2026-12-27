@@ -32,10 +32,10 @@ object QrCodeParser {
             val isDirectUri: Boolean
         ) : ParsedQr() {
             override val badgeLabel: String
-                get() = if (isIdLocale()) "QR Pembayaran • $scheme" else "Payment QR • $scheme"
+                get() = "付款二维码 • $scheme"
             override val title: String
                 get() = merchantName?.takeIf { it.isNotBlank() }
-                    ?: if (isIdLocale()) "Kode Pembayaran $scheme" else "$scheme Payment Code"
+                    ?: "$scheme 付款码"
             override val subtitle: String = buildList {
                 if (!formattedAmount.isNullOrBlank()) add(formattedAmount)
                 if (!merchantCity.isNullOrBlank()) add(merchantCity)
@@ -51,17 +51,17 @@ object QrCodeParser {
             val hidden: Boolean
         ) : ParsedQr() {
             override val badgeLabel: String
-                get() = if (isIdLocale()) "QR Wi-Fi" else "Wi-Fi QR"
+                get() = "Wi-Fi 二维码"
             override val title: String
-                get() = ssid.ifBlank { if (isIdLocale()) "Jaringan Wi-Fi" else "Wi-Fi Network" }
+                get() = ssid.ifBlank { "Wi-Fi 网络" }
             override val subtitle: String
                 get() = buildString {
                     append(securityType)
                     if (password.isNotBlank()) {
-                        append(if (isIdLocale()) " • Sandi: " else " • Password: ")
+                        append(" • 密码：")
                         append(password)
                     } else {
-                        append(if (isIdLocale()) " • Tanpa Sandi" else " • Open Network")
+                        append(" • 开放网络")
                     }
                 }
         }
@@ -72,7 +72,7 @@ object QrCodeParser {
             val host: String
         ) : ParsedQr() {
             override val badgeLabel: String
-                get() = if (isIdLocale()) "Tautan / URL" else "Link / URL"
+                get() = "链接 / URL"
             override val title: String = host.ifBlank { url }
             override val subtitle: String = url
         }
@@ -84,9 +84,9 @@ object QrCodeParser {
             val email: String?
         ) : ParsedQr() {
             override val badgeLabel: String
-                get() = if (isIdLocale()) "Kontak" else "Contact"
+                get() = "联系人"
             override val title: String
-                get() = name.ifBlank { if (isIdLocale()) "Kartu Kontak" else "Contact Card" }
+                get() = name.ifBlank { "联系人卡片" }
             override val subtitle: String = listOfNotNull(phone, email).joinToString(" • ")
         }
 
@@ -96,10 +96,10 @@ object QrCodeParser {
             val subject: String?,
             val body: String?
         ) : ParsedQr() {
-            override val badgeLabel: String = "Email"
+            override val badgeLabel: String = "邮件"
             override val title: String = address
             override val subtitle: String
-                get() = subject?.ifBlank { null } ?: if (isIdLocale()) "Kirim email" else "Send email"
+                get() = subject?.ifBlank { null } ?: "发送邮件"
         }
 
         data class Phone(
@@ -107,10 +107,10 @@ object QrCodeParser {
             val number: String
         ) : ParsedQr() {
             override val badgeLabel: String
-                get() = if (isIdLocale()) "Telepon" else "Phone"
+                get() = "电话"
             override val title: String = number
             override val subtitle: String
-                get() = if (isIdLocale()) "Ketuk untuk menghubungi" else "Tap to call"
+                get() = "点按拨打"
         }
 
         data class Sms(
@@ -118,17 +118,17 @@ object QrCodeParser {
             val number: String,
             val message: String
         ) : ParsedQr() {
-            override val badgeLabel: String = "SMS"
+            override val badgeLabel: String = "短信"
             override val title: String = number
             override val subtitle: String
-                get() = message.ifBlank { if (isIdLocale()) "Kirim pesan SMS" else "Send SMS message" }
+                get() = message.ifBlank { "发送短信" }
         }
 
         data class PlainText(
             override val rawValue: String
         ) : ParsedQr() {
             override val badgeLabel: String
-                get() = if (isIdLocale()) "QR Teks" else "Text QR"
+                get() = "文本二维码"
             override val title: String = rawValue.lines().firstOrNull()?.take(60).orEmpty()
             override val subtitle: String = rawValue.take(100)
         }
@@ -316,7 +316,7 @@ object QrCodeParser {
                 "T" -> security = when (value.uppercase(Locale.ROOT)) {
                     "WPA", "WPA2", "WPA3", "SAE" -> value.uppercase(Locale.ROOT)
                     "WEP" -> "WEP"
-                    "NOPASS", "" -> "Terbuka"
+                    "NOPASS", "" -> "开放"
                     else -> value
                 }
                 "H" -> hidden = value.equals("true", ignoreCase = true)
