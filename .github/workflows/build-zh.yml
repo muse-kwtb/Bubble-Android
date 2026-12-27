@@ -21,7 +21,9 @@ jobs:
           BUBBLE_KEYSTORE_PASSWORD: bubblezh2026
           BUBBLE_KEY_PASSWORD: bubblezh2026
           BUBBLE_KEY_ALIAS: bubble
-        run: ./gradlew :app:assembleRelease --stacktrace
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleRelease --stacktrace
       - name: Rename arm64 APK
         run: |
           mkdir -p dist
