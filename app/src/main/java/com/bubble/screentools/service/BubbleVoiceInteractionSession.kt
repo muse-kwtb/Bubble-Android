@@ -126,7 +126,7 @@ class BubbleVoiceInteractionSession(context: Context) : VoiceInteractionSession(
             if (decision is SafeModeManager.SafeModeDecision.Blocked) {
                 capturedScreenshot?.let { if (!it.isRecycled) it.recycle() }
                 capturedScreenshot = null
-                Toast.makeText(context, "Safe Mode: ${decision.reason}", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "安全模式：${decision.reason}", Toast.LENGTH_LONG).show()
                 hide()
                 finish()
                 return
