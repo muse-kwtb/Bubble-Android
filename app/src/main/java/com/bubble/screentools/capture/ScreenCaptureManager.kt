@@ -135,7 +135,7 @@ class ScreenCaptureManager(private val context: Context) {
         } catch (t: Throwable) {
             if (!resumed) {
                 resumed = true
-                cont.resume(FullScreenCaptureResult.Failed(t.message ?: "Gagal mengambil layar"))
+                cont.resume(FullScreenCaptureResult.Failed(t.message ?: "截取屏幕失败"))
             }
         }
     }
@@ -198,7 +198,7 @@ class ScreenCaptureManager(private val context: Context) {
         } catch (se: SecurityException) {
             CaptureResult.ProtectedContent
         } catch (t: Throwable) {
-            CaptureResult.Failed(t.message ?: "Gagal membaca frame layar")
+            CaptureResult.Failed(t.message ?: "读取屏幕帧失败")
         } finally {
             isCapturing.set(false)
         }
