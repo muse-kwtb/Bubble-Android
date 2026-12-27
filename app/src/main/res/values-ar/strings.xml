@@ -653,4 +653,5 @@
     <string name="search_default_summary_fmt">الافتراضي: %1$s · %2$d نشط</string>
     <string name="btn_expand_engines_fmt">إدارة المحركات (%1$d)</string>
     <string name="btn_collapse_engines">إخفاء القائمة</string>
+    <string name="app_lang_chinese">简体中文 (ZH)</string>
 </resources>
