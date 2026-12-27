@@ -262,10 +262,6 @@
     <string name="scope_overlay">应用到 Bubble 悬浮窗</string>
     <string name="scope_selection">应用到选区边框（设为 Material You 时）</string>
     <string name="label_app_language">应用界面语言</string>
-    <string name="app_lang_system">跟随系统</string>
-    <string name="app_lang_english">English</string>
-    <string name="app_lang_indonesian">Indonesia</string>
-    <string name="app_lang_arabic">العربية (AR)</string>
     <string name="preview_primary_btn">主要</string>
     <string name="preview_tonal_btn">色调</string>
     <string name="preview_outlined_btn">描边</string>
@@ -642,5 +638,5 @@
     <string name="search_default_summary_fmt">默认：%1$s · %2$d 个启用中</string>
     <string name="btn_expand_engines_fmt">管理引擎（%1$d）</string>
     <string name="btn_collapse_engines">隐藏引擎列表</string>
-    <string name="app_lang_chinese">简体中文 (ZH)</string>
+    <string name="app_lang_chinese">简体中文</string>
 </resources>
