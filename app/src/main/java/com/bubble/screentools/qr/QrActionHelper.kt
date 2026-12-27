@@ -86,46 +86,48 @@ object QrActionHelper {
 
     fun getActionLabels(parsed: QrCodeParser.ParsedQr): ActionLabels {
         val id = isIndonesianLocale()
+        val zh = java.util.Locale.getDefault().language.lowercase() == "zh"
+        fun pick(zhText: String, idText: String, enText: String) = if (zh) zhText else if (id) idText else enText
         return when (parsed) {
             is QrCodeParser.ParsedQr.Payment -> ActionLabels(
-                primaryLabel = if (id) "Pilih Aplikasi" else "Open With App",
+                primaryLabel = pick("选择应用", "Pilih Aplikasi", "Open With App"),
                 secondaryLabel = if (parsed.isDirectUri) {
-                    if (id) "Salin" else "Copy"
+                    pick("复制", "Salin", "Copy")
                 } else {
-                    if (id) "Simpan QR" else "Save QR"
+                    pick("保存二维码", "Simpan QR", "Save QR")
                 }
             )
             is QrCodeParser.ParsedQr.Wifi -> ActionLabels(
-                primaryLabel = if (id) "Hubungkan Wi-Fi" else "Connect Wi-Fi",
+                primaryLabel = pick("连接 Wi-Fi", "Hubungkan Wi-Fi", "Connect Wi-Fi"),
                 secondaryLabel = if (parsed.password.isNotBlank()) {
-                    if (id) "Salin Sandi" else "Copy Password"
+                    pick("复制密码", "Salin Sandi", "Copy Password")
                 } else {
-                    if (id) "Salin SSID" else "Copy SSID"
+                    pick("复制 SSID", "Salin SSID", "Copy SSID")
                 }
             )
             is QrCodeParser.ParsedQr.Url -> ActionLabels(
-                primaryLabel = if (id) "Buka Link" else "Open Link",
-                secondaryLabel = if (id) "Salin Link" else "Copy Link"
+                primaryLabel = pick("打开链接", "Buka Link", "Open Link"),
+                secondaryLabel = pick("复制链接", "Salin Link", "Copy Link")
             )
             is QrCodeParser.ParsedQr.Contact -> ActionLabels(
-                primaryLabel = if (id) "Simpan Kontak" else "Save Contact",
-                secondaryLabel = if (id) "Salin" else "Copy"
+                primaryLabel = pick("保存联系人", "Simpan Kontak", "Save Contact"),
+                secondaryLabel = pick("复制", "Salin", "Copy")
             )
             is QrCodeParser.ParsedQr.Email -> ActionLabels(
-                primaryLabel = if (id) "Kirim Email" else "Send Email",
-                secondaryLabel = if (id) "Salin" else "Copy"
+                primaryLabel = pick("发送邮件", "Kirim Email", "Send Email"),
+                secondaryLabel = pick("复制", "Salin", "Copy")
             )
             is QrCodeParser.ParsedQr.Phone -> ActionLabels(
-                primaryLabel = if (id) "Hubungi" else "Call",
-                secondaryLabel = if (id) "Salin Nomor" else "Copy Number"
+                primaryLabel = pick("拨打", "Hubungi", "Call"),
+                secondaryLabel = pick("复制号码", "Salin Nomor", "Copy Number")
             )
             is QrCodeParser.ParsedQr.Sms -> ActionLabels(
-                primaryLabel = if (id) "Kirim SMS" else "Send SMS",
-                secondaryLabel = if (id) "Salin" else "Copy"
+                primaryLabel = pick("发送短信", "Kirim SMS", "Send SMS"),
+                secondaryLabel = pick("复制", "Salin", "Copy")
             )
             is QrCodeParser.ParsedQr.PlainText -> ActionLabels(
-                primaryLabel = if (id) "Salin Teks" else "Copy Text",
-                secondaryLabel = if (id) "Cari di Web" else "Web Search"
+                primaryLabel = pick("复制文本", "Salin Teks", "Copy Text"),
+                secondaryLabel = pick("网页搜索", "Cari di Web", "Web Search")
             )
         }
     }
