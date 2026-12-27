@@ -409,8 +409,9 @@ class BubblePreferences(context: Context) {
     }
 
     var appLanguageCode: String
-        get() = prefs.getString(KEY_APP_LANGUAGE, "system") ?: "system"
-        set(value) = prefs.edit().putString(KEY_APP_LANGUAGE, value).apply()
+        // Chinese-only build: ignore any previously saved interface language.
+        get() = "zh"
+        set(value) = prefs.edit().putString(KEY_APP_LANGUAGE, "zh").apply()
 
     var defaultSelectionShape: SelectionShape
         get() = runCatching {

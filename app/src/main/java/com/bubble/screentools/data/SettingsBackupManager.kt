@@ -40,7 +40,7 @@ object SettingsBackupManager {
         val appVersion: String = "",
         val exportedAtMs: Long = System.currentTimeMillis(),
         // General
-        val appLanguageCode: String = "system",
+        val appLanguageCode: String = "zh",
         val lastActionMode: ActionMode = ActionMode.TRANSLATE,
         val autoQrScanEnabled: Boolean = true,
         val autoLinkDetectEnabled: Boolean = true,
@@ -429,7 +429,7 @@ object SettingsBackupManager {
             schemaVersion = schemaVersion,
             appVersion = root.optString("appVersion", "unknown"),
             exportedAtMs = root.optLong("exportedAtMs", 0L),
-            appLanguageCode = gen?.optString("appLanguageCode", defaults.appLanguageCode)?.ifBlank { "system" } ?: defaults.appLanguageCode,
+            appLanguageCode = gen?.optString("appLanguageCode", defaults.appLanguageCode)?.ifBlank { "zh" } ?: defaults.appLanguageCode,
             lastActionMode = parseEnum(gen?.optString("lastActionMode"), defaults.lastActionMode),
             autoQrScanEnabled = gen?.optBoolean("autoQrScanEnabled", defaults.autoQrScanEnabled) ?: defaults.autoQrScanEnabled,
             autoLinkDetectEnabled = gen?.optBoolean("autoLinkDetectEnabled", defaults.autoLinkDetectEnabled) ?: defaults.autoLinkDetectEnabled,
