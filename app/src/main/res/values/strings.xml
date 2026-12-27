@@ -690,4 +690,5 @@
     <string name="search_default_summary_fmt">Default: %1$s · %2$d active</string>
     <string name="btn_expand_engines_fmt">Manage Engines (%1$d)</string>
     <string name="btn_collapse_engines">Hide Engine List</string>
+    <string name="app_lang_chinese">简体中文 (ZH)</string>
 </resources>
