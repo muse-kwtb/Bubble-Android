@@ -440,7 +440,7 @@ class VisualSearchWebActivity : AppCompatActivity() {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         val lang = resources.configuration.locales[0]?.language?.lowercase()
-        val title = if (lang == "id" || lang == "in") "Pilih aplikasi untuk membuka" else "Open with"
+        val title = if (lang == "zh") "选择打开方式" else if (lang == "id" || lang == "in") "Pilih aplikasi untuk membuka" else "Open with"
         runCatching {
             startActivity(Intent.createChooser(viewIntent, title))
         }.onFailure {
